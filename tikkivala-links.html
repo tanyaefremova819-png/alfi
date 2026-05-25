@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TIKKIVALA — Наши ссылки</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0e1b2b;
+    --paper: #f4f1ea;
+    --cream: #faf8f3;
+    --accent: #c8102e;      /* фирменный красный */
+    --accent-deep: #9c0c23;
+    --blue: #1b5e9c;        /* финский синий */
+    --blue-soft: #e6eef6;
+    --line: rgba(14, 27, 43, 0.1);
+    --shadow: rgba(14, 27, 43, 0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Manrope', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1.25rem;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* фоновые мазки краски */
+  .brush {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: 0.5;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .brush.one { width: 340px; height: 340px; background: var(--accent); top: -120px; right: -100px; opacity: 0.18; }
+  .brush.two { width: 420px; height: 420px; background: var(--blue); bottom: -180px; left: -160px; opacity: 0.15; }
+  .brush.three { width: 240px; height: 240px; background: #f0b429; top: 40%; left: -120px; opacity: 0.12; }
+
+  .card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 520px;
+    background: var(--cream);
+    border-radius: 28px;
+    padding: 3rem 2.5rem 2.75rem;
+    box-shadow: 0 30px 70px -30px var(--shadow), 0 4px 12px -4px var(--shadow);
+    border: 1px solid var(--line);
+    animation: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* шапка */
+  .header { text-align: center; margin-bottom: 2.5rem; }
+
+  .logo-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .logo-dot {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px rgba(200, 16, 46, 0.15);
+  }
+
+  .brand {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: clamp(2.4rem, 9vw, 3.4rem);
+    letter-spacing: 0.02em;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .brand span { color: var(--accent); }
+
+  .tagline {
+    margin-top: 0.9rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--blue);
+  }
+  .subtitle {
+    margin-top: 0.65rem;
+    font-size: 0.95rem;
+    color: rgba(14, 27, 43, 0.6);
+    font-weight: 500;
+  }
+
+  .divider {
+    width: 56px; height: 3px;
+    background: var(--accent);
+    border-radius: 2px;
+    margin: 1.5rem auto 0;
+  }
+
+  /* ссылки */
+  .links { display: flex; flex-direction: column; gap: 0.85rem; }
+
+  .link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.05rem 1.25rem;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    text-decoration: none;
+    color: var(--ink);
+    transition: transform 0.25s cubic-bezier(0.16,1,0.3,1), box-shadow 0.25s, border-color 0.25s;
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 0.6s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  .link:nth-child(1) { animation-delay: 0.15s; }
+  .link:nth-child(2) { animation-delay: 0.25s; }
+  .link:nth-child(3) { animation-delay: 0.35s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .link::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--accent);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.3s ease;
+  }
+  .link:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 30px -16px var(--shadow);
+    border-color: rgba(200,16,46,0.35);
+  }
+  .link:hover::before { transform: scaleY(1); }
+
+  .icon {
+    flex-shrink: 0;
+    width: 46px; height: 46px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+  }
+  .icon svg { width: 24px; height: 24px; }
+  .icon.tg { background: linear-gradient(135deg, #2aabee, #229ed9); }
+  .icon.vk { background: linear-gradient(135deg, #0077ff, #0a5bbf); }
+  .icon.club { background: linear-gradient(135deg, var(--accent), var(--accent-deep)); }
+
+  .link-text { flex: 1; min-width: 0; }
+  .link-title {
+    font-weight: 700;
+    font-size: 1.02rem;
+    margin-bottom: 0.15rem;
+  }
+  .link-sub {
+    font-size: 0.82rem;
+    color: rgba(14, 27, 43, 0.5);
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .arrow {
+    flex-shrink: 0;
+    color: rgba(14,27,43,0.3);
+    transition: transform 0.25s, color 0.25s;
+  }
+  .link:hover .arrow { transform: translateX(4px); color: var(--accent); }
+
+  /* подпись к клубу */
+  .section-label {
+    margin: 1.6rem 0 0.4rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(14,27,43,0.4);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  /* футер */
+  .footer {
+    margin-top: 2.25rem;
+    text-align: center;
+    font-size: 0.78rem;
+    color: rgba(14,27,43,0.45);
+    font-weight: 500;
+  }
+  .footer .moto {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--blue);
+    margin-bottom: 0.35rem;
+  }
+
+  @media (max-width: 480px) {
+    .card { padding: 2.25rem 1.5rem 2rem; border-radius: 22px; }
+    .link { padding: 0.9rem 1rem; }
+    .icon { width: 42px; height: 42px; }
+  }
+</style>
+</head>
+<body>
+  <div class="brush one"></div>
+  <div class="brush two"></div>
+  <div class="brush three"></div>
+
+  <main class="card">
+    <header class="header">
+      <div class="logo-mark">
+        <span class="logo-dot"></span>
+        <span class="logo-dot" style="background: var(--blue); box-shadow: 0 0 0 4px rgba(27,94,156,0.15);"></span>
+      </div>
+      <h1 class="brand">TIKKI<span>VALA</span></h1>
+      <p class="tagline">Главное — делать</p>
+      <p class="subtitle">Все наши официальные ресурсы в одном месте</p>
+      <div class="divider"></div>
+    </header>
+
+    <nav class="links">
+      <a class="link" href="https://t.me/tikkurila_ru" target="_blank" rel="noopener">
+        <span class="icon tg">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+        </span>
+        <span class="link-text">
+          <span class="link-title">Telegram-канал</span>
+          <span class="link-sub">t.me/tikkurila_ru</span>
+        </span>
+        <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+
+      <a class="link" href="https://vk.ru/tikkivala" target="_blank" rel="noopener">
+        <span class="icon vk">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.79 16.4c-5.04 0-8.18-3.55-8.3-9.43h2.55c.08 4.32 2.05 6.16 3.56 6.54V6.97h2.43v3.7c1.47-.16 3-1.86 3.52-3.7h2.4c-.4 2.27-2.05 3.96-3.22 4.66 1.17.57 3.05 2.05 3.78 4.77h-2.65c-.57-1.78-1.97-3.16-3.83-3.35v3.35h-.24z"/></svg>
+        </span>
+        <span class="link-text">
+          <span class="link-title">Сообщество ВКонтакте</span>
+          <span class="link-sub">vk.ru/tikkivala</span>
+        </span>
+        <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+
+      <div class="section-label">Для профессионалов</div>
+
+      <a class="link" href="https://t.me/TikkurilaProClub" target="_blank" rel="noopener">
+        <span class="icon club">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+        </span>
+        <span class="link-text">
+          <span class="link-title">Чат TIKKIVALA PRO CLUB</span>
+          <span class="link-sub">t.me/TikkurilaProClub</span>
+        </span>
+        <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </nav>
+
+    <footer class="footer">
+      <p class="moto">Tekevälle sattuu</p>
+      <p>TIKKIVALA — новое имя легендарной краски</p>
+    </footer>
+  </main>
+</body>
+</html>
